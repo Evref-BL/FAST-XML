@@ -727,6 +727,270 @@ FASTXMLImporterTest >> testGeneratedEmptyCDATA7 [
 ]
 
 { #category : 'tests' }
+FASTXMLImporterTest >> testGeneratedExGenByAINotationDeclaration [
+	<generated>
+	"Generated as regression test by TSFASTImporterTestGenerator>>#generateTestNamed:fromCode:protocol:
+	Regenerate executing: 	self regenerateTest: #testGeneratedExGenByAINotationDeclaration 	"
+
+	self parse: '<?xml version="1.0"?>
+<!DOCTYPE doc [
+  <!NOTATION gif PUBLIC "image/gif">
+  <!NOTATION png PUBLIC "image/png">
+  <!ATTLIST doc type NOTATION (gif|png) #IMPLIED>
+]>
+<?render mode="fast"?>
+<doc type="gif"/>
+'.
+
+	self assert: (fast allWithType: FASTXMLAttDef) size equals: 1.
+	self assert: (fast allWithType: FASTXMLAttValue) size equals: 1.
+	self assert: (fast allWithType: FASTXMLAttlistDecl) size equals: 1.
+	self assert: (fast allWithType: FASTXMLAttribute) size equals: 1.
+	self assert: (fast allWithType: FASTXMLDefaultDecl) size equals: 1.
+	self assert: (fast allWithType: FASTXMLDoctypedecl) size equals: 1.
+	self assert: (fast allWithType: FASTXMLDocument) size equals: 1.
+	self assert: (fast allWithType: FASTXMLElement) size equals: 1.
+	self assert: (fast allWithType: FASTXMLEmptyElemTag) size equals: 1.
+	self assert: (fast allWithType: FASTXMLName) size equals: 9.
+	self assert: (fast allWithType: FASTXMLNotationDecl) size equals: 2.
+	self assert: (fast allWithType: FASTXMLNotationType) size equals: 1.
+	self assert: (fast allWithType: FASTXMLPI) size equals: 1.
+	self assert: (fast allWithType: FASTXMLPITarget) size equals: 1.
+	self assert: (fast allWithType: FASTXMLProlog) size equals: 1.
+	self assert: (fast allWithType: FASTXMLPubidLiteral) size equals: 2.
+	self assert: (fast allWithType: FASTXMLPublicID) size equals: 2.
+	self assert: (fast allWithType: FASTXMLVersionNum) size equals: 1.
+	self assert: (fast allWithType: FASTXMLXMLDecl) size equals: 1.
+
+	stack push: fast rootEntities anyOne.
+	self assert: self topEntity sourceCode equals: '<?xml version="1.0"?>
+<!DOCTYPE doc [
+  <!NOTATION gif PUBLIC "image/gif">
+  <!NOTATION png PUBLIC "image/png">
+  <!ATTLIST doc type NOTATION (gif|png) #IMPLIED>
+]>
+<?render mode="fast"?>
+<doc type="gif"/>
+' withPlatformLineEndings.
+	self assert: (self topEntity isOfType: FASTXMLDocument).
+	self assert: (self topEntity isOfType: FamixTHasImmediateSource).
+	self assert: (self topEntity isOfType: FamixTSourceAnchor).
+	
+	"Testing value of multivalued relation genericChildren"
+	self assert: self topEntity genericChildren size equals: 1.
+	
+		stack push: (stack top genericChildren at: 1).
+		self assert: self topEntity sourceCode equals: '<?xml version="1.0"?>
+<!DOCTYPE doc [
+  <!NOTATION gif PUBLIC "image/gif">
+  <!NOTATION png PUBLIC "image/png">
+  <!ATTLIST doc type NOTATION (gif|png) #IMPLIED>
+]>
+<?render mode="fast"?>
+' withPlatformLineEndings.
+		self assert: (self topEntity isOfType: FASTXMLProlog).
+		
+		"Testing value of multivalued relation childrenNodes"
+		self assert: self topEntity childrenNodes size equals: 3.
+		
+			stack push: (stack top childrenNodes at: 1).
+			self assert: self topEntity sourceCode equals: '<?xml version="1.0"?>'.
+			self assert: (self topEntity isOfType: FASTXMLXMLDecl).
+			
+			"Testing value of multivalued relation childrenNodes"
+			self assert: self topEntity childrenNodes size equals: 1.
+			
+				stack push: (stack top childrenNodes at: 1).
+				self assert: self topEntity sourceCode equals: '1.0'.
+				self assert: (self topEntity isOfType: FASTXMLVersionNum).
+				stack pop.
+			stack pop.
+		
+			stack push: (stack top childrenNodes at: 2).
+			self assert: self topEntity sourceCode equals: '<!DOCTYPE doc [
+  <!NOTATION gif PUBLIC "image/gif">
+  <!NOTATION png PUBLIC "image/png">
+  <!ATTLIST doc type NOTATION (gif|png) #IMPLIED>
+]>' withPlatformLineEndings.
+			self assert: (self topEntity isOfType: FASTXMLDoctypedecl).
+			
+			"Testing value of multivalued relation childrenNodes"
+			self assert: self topEntity childrenNodes size equals: 4.
+			
+				stack push: (stack top childrenNodes at: 1).
+				self assert: self topEntity sourceCode equals: 'doc'.
+				self assert: (self topEntity isOfType: FASTXMLName).
+				stack pop.
+			
+				stack push: (stack top childrenNodes at: 2).
+				self assert: self topEntity sourceCode equals: '<!NOTATION gif PUBLIC "image/gif">'.
+				self assert: (self topEntity isOfType: FASTXMLNotationDecl).
+				
+				"Testing value of multivalued relation childrenNodes"
+				self assert: self topEntity childrenNodes size equals: 2.
+				
+					stack push: (stack top childrenNodes at: 1).
+					self assert: self topEntity sourceCode equals: 'gif'.
+					self assert: (self topEntity isOfType: FASTXMLName).
+					stack pop.
+				
+					stack push: (stack top childrenNodes at: 2).
+					self assert: self topEntity sourceCode equals: 'PUBLIC "image/gif"'.
+					self assert: (self topEntity isOfType: FASTXMLPublicID).
+					
+					"Testing value of multivalued relation childrenNodes"
+					self assert: self topEntity childrenNodes size equals: 1.
+					
+						stack push: (stack top childrenNodes at: 1).
+						self assert: self topEntity sourceCode equals: '"image/gif"'.
+						self assert: (self topEntity isOfType: FASTXMLPubidLiteral).
+						stack pop.
+					stack pop.
+				stack pop.
+			
+				stack push: (stack top childrenNodes at: 3).
+				self assert: self topEntity sourceCode equals: '<!NOTATION png PUBLIC "image/png">'.
+				self assert: (self topEntity isOfType: FASTXMLNotationDecl).
+				
+				"Testing value of multivalued relation childrenNodes"
+				self assert: self topEntity childrenNodes size equals: 2.
+				
+					stack push: (stack top childrenNodes at: 1).
+					self assert: self topEntity sourceCode equals: 'png'.
+					self assert: (self topEntity isOfType: FASTXMLName).
+					stack pop.
+				
+					stack push: (stack top childrenNodes at: 2).
+					self assert: self topEntity sourceCode equals: 'PUBLIC "image/png"'.
+					self assert: (self topEntity isOfType: FASTXMLPublicID).
+					
+					"Testing value of multivalued relation childrenNodes"
+					self assert: self topEntity childrenNodes size equals: 1.
+					
+						stack push: (stack top childrenNodes at: 1).
+						self assert: self topEntity sourceCode equals: '"image/png"'.
+						self assert: (self topEntity isOfType: FASTXMLPubidLiteral).
+						stack pop.
+					stack pop.
+				stack pop.
+			
+				stack push: (stack top childrenNodes at: 4).
+				self assert: self topEntity sourceCode equals: '<!ATTLIST doc type NOTATION (gif|png) #IMPLIED>'.
+				self assert: (self topEntity isOfType: FASTXMLAttlistDecl).
+				
+				"Testing value of multivalued relation childrenNodes"
+				self assert: self topEntity childrenNodes size equals: 2.
+				
+					stack push: (stack top childrenNodes at: 1).
+					self assert: self topEntity sourceCode equals: 'doc'.
+					self assert: (self topEntity isOfType: FASTXMLName).
+					stack pop.
+				
+					stack push: (stack top childrenNodes at: 2).
+					self assert: self topEntity sourceCode equals: ' type NOTATION (gif|png) #IMPLIED'.
+					self assert: (self topEntity isOfType: FASTXMLAttDef).
+					
+					"Testing value of multivalued relation childrenNodes"
+					self assert: self topEntity childrenNodes size equals: 3.
+					
+						stack push: (stack top childrenNodes at: 1).
+						self assert: self topEntity sourceCode equals: 'type'.
+						self assert: (self topEntity isOfType: FASTXMLName).
+						stack pop.
+					
+						stack push: (stack top childrenNodes at: 2).
+						self assert: self topEntity sourceCode equals: 'NOTATION (gif|png)'.
+						self assert: (self topEntity isOfType: FASTXMLNotationType).
+						
+						"Testing value of multivalued relation childrenNodes"
+						self assert: self topEntity childrenNodes size equals: 2.
+						
+							stack push: (stack top childrenNodes at: 1).
+							self assert: self topEntity sourceCode equals: 'gif'.
+							self assert: (self topEntity isOfType: FASTXMLName).
+							stack pop.
+						
+							stack push: (stack top childrenNodes at: 2).
+							self assert: self topEntity sourceCode equals: 'png'.
+							self assert: (self topEntity isOfType: FASTXMLName).
+							stack pop.
+						stack pop.
+					
+						stack push: (stack top childrenNodes at: 3).
+						self assert: self topEntity sourceCode equals: '#IMPLIED'.
+						self assert: (self topEntity isOfType: FASTXMLDefaultDecl).
+						stack pop.
+					stack pop.
+				stack pop.
+			stack pop.
+		
+			stack push: (stack top childrenNodes at: 3).
+			self assert: self topEntity sourceCode equals: '<?render mode="fast"?>'.
+			self assert: (self topEntity isOfType: FASTXMLPI).
+			
+			"Testing value of monovalue relation childrenNode"
+			self assert: self topEntity childrenNode isNotNil.
+
+				stack push: self topEntity childrenNode.
+				self assert: self topEntity sourceCode equals: 'render'.
+				self assert: (self topEntity isOfType: FASTXMLPITarget).
+				stack pop.
+			stack pop.
+		stack pop.
+	
+	"Testing value of monovalue relation root"
+	self assert: self topEntity root isNotNil.
+
+		stack push: self topEntity root.
+		self assert: self topEntity sourceCode equals: '<doc type="gif"/>'.
+		self assert: (self topEntity isOfType: FASTXMLElement).
+		
+		"Testing value of multivalued relation childrenNodes"
+		self assert: self topEntity childrenNodes size equals: 1.
+		
+			stack push: (stack top childrenNodes at: 1).
+			self assert: self topEntity sourceCode equals: '<doc type="gif"/>'.
+			self assert: (self topEntity isOfType: FASTXMLEmptyElemTag).
+			
+			"Testing value of multivalued relation childrenNodes"
+			self assert: self topEntity childrenNodes size equals: 2.
+			
+				stack push: (stack top childrenNodes at: 1).
+				self assert: self topEntity sourceCode equals: 'doc'.
+				self assert: (self topEntity isOfType: FASTXMLName).
+				stack pop.
+			
+				stack push: (stack top childrenNodes at: 2).
+				self assert: self topEntity sourceCode equals: 'type="gif"'.
+				self assert: (self topEntity isOfType: FASTXMLAttribute).
+				
+				"Testing value of multivalued relation childrenNodes"
+				self assert: self topEntity childrenNodes size equals: 2.
+				
+					stack push: (stack top childrenNodes at: 1).
+					self assert: self topEntity sourceCode equals: 'type'.
+					self assert: (self topEntity isOfType: FASTXMLName).
+					stack pop.
+				
+					stack push: (stack top childrenNodes at: 2).
+					self assert: self topEntity sourceCode equals: '"gif"'.
+					self assert: (self topEntity isOfType: FASTXMLAttValue).
+					stack pop.
+				stack pop.
+			stack pop.
+		stack pop.
+	self assert: self topEntity source equals: '<?xml version="1.0"?>
+<!DOCTYPE doc [
+  <!NOTATION gif PUBLIC "image/gif">
+  <!NOTATION png PUBLIC "image/png">
+  <!ATTLIST doc type NOTATION (gif|png) #IMPLIED>
+]>
+<?render mode="fast"?>
+<doc type="gif"/>
+' withPlatformLineEndings
+]
+
+{ #category : 'tests' }
 FASTXMLImporterTest >> testGeneratedInvalidCharacterDataCDATA [
 	<generated>
 	"Generated as regression test by TSFASTImporterTestGenerator>>#generateTestNamed:fromCode:protocol:
