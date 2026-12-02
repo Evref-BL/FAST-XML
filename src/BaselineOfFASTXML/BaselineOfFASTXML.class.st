@@ -40,11 +40,6 @@ BaselineOfFASTXML >> defineDependencies: spec [
 		spec
 			loads: #( 'moose' 'xml');
 			repository: 'github://Evref-BL/Pharo-Tree-Sitter:v3.x.x/src' ]
-
-	spec baseline: 'TreeSitter' with: [
-			spec
-				loads: #( 'moose' 'xml' );
-				repository: 'github://Evref-BL/Pharo-Tree-Sitter:v3.3.1/src' ]
 ]
 
 { #category : 'baselines' }
